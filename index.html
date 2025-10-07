@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rent Antalya Property | Apartments, Villas, Mansions, Rooms & More</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="description" content="Find Antalya property for rent! Discover apartments, villas, mansions, daily rentals & rooms. Flexible terms, verified listings, and the best prices with Turkish Classified.">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:700,400|Pacifico|Roboto:400,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #d72660;
+      --primary-dark: #8b1740;
+      --accent: #fbb13c;
+      --accent-dark: #ba8600;
+      --bg-main: #f7f5fa;
+      --bg-section: #fffbe7;
+      --card: #fff;
+      --shadow: 0 6px 26px rgba(215,38,96,0.09);
+      --faq-bg: #f8e7f6;
+    }
+    body {
+      margin: 0;
+      background: var(--bg-main);
+      color: #251d1f;
+      font-family: 'Montserrat', 'Roboto', Arial, sans-serif;
+      font-size: 1.07rem;
+      letter-spacing: 0.01em;
+      overflow-x: hidden;
+    }
+    .hero {
+      background: linear-gradient(120deg, var(--primary) 75%, var(--accent) 100%);
+      color: var(--card);
+      text-align: center;
+      padding: 90px 0 65px 0;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      letter-spacing: 2.5px;
+      color: var(--accent);
+      text-shadow: 0 3px 16px #8b174099;
+      position: relative;
+      z-index: 2;
+    }
+    .hero .wave {
+      font-size: 2.7rem;
+      animation: wave 1.7s infinite;
+      display: inline-block;
+    }
+    @keyframes wave {
+      0%, 60%, 100% { transform: rotate(0.0deg); }
+      10% { transform: rotate(14deg);}
+      20% { transform: rotate(-8deg);}
+      30% { transform: rotate(14deg);}
+      40% { transform: rotate(-4deg);}
+      50% { transform: rotate(10deg);}
+    }
+    .hero p {
+      color: #fff7e7;
+      font-size: 1.19rem;
+      margin-bottom: 30px;
+      max-width: 660px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+      text-shadow: 0 1px 10px #8b1740aa;
+    }
+    .cta {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--primary-dark);
+      font-size: 1.21rem;
+      font-weight: 700;
+      border-radius: 30px;
+      padding: 18px 42px;
+      letter-spacing: 1.2px;
+      text-decoration: none;
+      box-shadow: 0 3px 14px #fbb13c55;
+      margin-top: 15px;
+      transition: background 0.19s, color 0.19s, transform 0.1s;
+      border: none;
+      position: relative;
+      z-index: 2;
+    }
+    .cta:hover {
+      background: var(--primary-dark);
+      color: var(--accent);
+      transform: scale(1.05);
+    }
+    .confetti {
+      position: absolute;
+      left: 0; top: 0; width: 100%; height: 100%; pointer-events: none;
+      z-index: 1;
+    }
+    .star {
+      color: var(--accent);
+      font-size: 2rem;
+      position: absolute;
+      animation: float 3.5s infinite linear;
+      opacity: 0.7;
+    }
+    @keyframes float {
+      0% { transform: translateY(0);}
+      100% { transform: translateY(100px);}
+    }
+    nav {
+      background: #fff;
+      padding: 18px 0 15px 0;
+      text-align: center;
+      border-bottom: 2px solid #fbb13c44;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1.08rem;
+      letter-spacing: 1px;
+    }
+    nav a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      margin: 0 17px 0 0;
+      transition: color 0.15s;
+      padding: 2px 0;
+      border-bottom: 2px solid transparent;
+      display: inline-block;
+      position: relative;
+    }
+    nav a:last-child { margin-right: 0;}
+    nav a:hover {
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+    }
+    .container {
+      max-width: 1220px;
+      margin: 50px auto 0 auto;
+      padding: 0 18px;
+    }
+    .section {
+      background: var(--bg-section);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 48px;
+      padding: 46px 38px 30px 38px;
+      border: 2px solid #ffe6b3;
+      position: relative;
+      overflow: hidden;
+    }
+    .section-title {
+      font-family: 'Pacifico', cursive;
+      color: var(--primary-dark);
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 21px;
+      letter-spacing: 2px;
+      text-align: left;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .section-title .sparkle {
+      color: var(--accent-dark);
+      font-size: 1.5rem;
+      margin-bottom: 3px;
+    }
+    .rent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 26px;
+      margin-bottom: 16px;
+    }
+    .rent-card {
+      background: var(--card);
+      border: 2.5px solid var(--accent-dark);
+      border-radius: 13px;
+      color: var(--primary-dark);
+      box-shadow: 0 4px 18px #d7266012;
+      padding: 30px 16px 20px 16px;
+      text-align: center;
+      transition: box-shadow 0.16s, border 0.16s, transform 0.12s;
+      min-height: 210px;
+      position: relative;
+      overflow: hidden;
+    }
+    .rent-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 9px 32px #d726601c;
+      transform: scale(1.03) rotate(-1.5deg);
+      z-index: 2;
+    }
+    .rent-card h3 {
+      color: var(--primary);
+      font-size: 1.25rem;
+      font-family: 'Montserrat', serif;
+      font-weight: 700;
+      margin: 0 0 13px 0;
+      letter-spacing: 1.1px;
+    }
+    .rent-card p {
+      font-size: 1.05rem;
+      color: #7e3c5d;
+      margin-bottom: 12px;
+      margin-top: 0;
+    }
+    .rent-card a {
+      display: inline-block;
+      color: var(--primary-dark);
+      background: var(--accent);
+      padding: 7px 22px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1.7px solid var(--primary-dark);
+      margin-top: 9px;
+      margin-bottom: 3px;
+      box-shadow: 0 2px 13px #fbb13c33;
+      transition: background 0.13s, color 0.13s;
+    }
+    .rent-card a:hover {
+      background: var(--primary);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .feature-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin: 0 0 15px 0;
+      list-style: none;
+      padding: 0;
+    }
+    .feature-list li {
+      background: #fffaf1;
+      border-radius: 16px;
+      padding: 10px 22px;
+      font-size: 1.09rem;
+      color: var(--primary-dark);
+      font-weight: 500;
+      margin-bottom: 4px;
+      box-shadow: 0 1px 8px #d726600c;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: 0.03em;
+    }
+    .highlight-section {
+      background: #fce6f2;
+      border-radius: 15px;
+      padding: 38px 24px 20px 24px;
+      margin-bottom: 38px;
+      box-shadow: 0 2px 13px #d726600a;
+      border: 2px solid #ffd8f7;
+      position: relative;
+      overflow: hidden;
+    }
+    .highlight-section h2 {
+      color: var(--primary-dark);
+      margin-bottom: 13px;
+      font-size: 1.22rem;
+      font-family: 'Pacifico', cursive;
+      letter-spacing: 1.2px;
+    }
+    .highlight-section ul {
+      margin: 0; padding-left: 20px;
+      color: #a63c7d;
+      font-size: 1.05rem;
+    }
+    .how-works {
+      background: #e6f5fd;
+      color: var(--primary-dark);
+      border-radius: 13px;
+      padding: 28px 18px 18px 18px;
+      margin-bottom: 36px;
+      border: 2px solid #b9e4f7;
+    }
+    .how-works h2 {
+      color: var(--primary-dark);
+      margin-bottom: 13px;
+      font-size: 1.15rem;
+      font-family: 'Montserrat', serif;
+      letter-spacing: 1.1px;
+    }
+    .how-works ol {
+      margin: 0; padding-left: 20px;
+    }
+    .faq {
+      background: var(--faq-bg);
+      border-radius: 18px;
+      padding: 28px 20px 18px 20px;
+      margin-bottom: 28px;
+      border: 2px solid #ee9cc2;
+      box-shadow: 0 2px 7px #d7266010;
+    }
+    .faq h2 {
+      color: var(--primary-dark);
+      font-family: 'Pacifico', cursive;
+      font-size: 1.23rem;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+    }
+    .faq-item {
+      margin-bottom: 14px;
+      font-size: 1.06rem;
+      color: #900c3f;
+    }
+    .faq-item strong {
+      color: var(--primary);
+    }
+    .faq-item a {
+      color: var(--primary-dark);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+    .contact-box {
+      background: linear-gradient(100deg, #d72660 70%, #fbb13c 100%);
+      color: var(--card);
+      border-radius: 17px;
+      padding: 46px 23px 33px 23px;
+      text-align: center;
+      margin: 48px 0 0 0;
+      border: 2px solid #fbb13c44;
+      box-shadow: 0 2px 12px #d7266033;
+    }
+    .contact-box h2 {
+      margin-bottom: 13px;
+      font-size: 1.19rem;
+      color: var(--accent);
+      font-family: 'Pacifico', cursive;
+      font-weight: 700;
+    }
+    .contact-info {
+      font-size: 1.15rem;
+      margin-bottom: 9px;
+    }
+    .contact-links a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      margin: 0 10px;
+      font-size: 1.06rem;
+      transition: color 0.2s;
+    }
+    .contact-links a:hover {
+      color: var(--card);
+      background: var(--primary-dark);
+      padding: 2px 9px;
+      border-radius: 8px;
+    }
+    footer {
+      background: var(--primary-dark);
+      color: var(--accent);
+      text-align: center;
+      padding: 21px 0 11px 0;
+      font-size: 1.01rem;
+      margin-top: 38px;
+      letter-spacing: 1px;
+    }
+    @media (max-width: 900px) {
+      .rent-grid { grid-template-columns: 1fr; }
+      .container { padding: 0 7px; }
+      .section, .highlight-section, .how-works, .faq { padding: 15px 6px; }
+    }
+    @media (max-width: 540px) {
+      .hero h1 { font-size: 1.19rem; }
+      .section-title { font-size: 1.06rem; }
+      .cta { font-size: 1.00rem; }
+      nav a { font-size: 0.97rem; }
+      .highlight-section h2, .how-works h2, .faq h2 { font-size: 1.01rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <span class="wave">👋</span>
+    <h1>Antalya Property Rentals</h1>
+    <p>
+      <span style="font-size:1.5rem;">✨</span>
+      Life is better by the sea!<br>
+      Discover apartments, villas, mansions, rooms & more for rent in Antalya.<br>
+      Colorful homes. Flexible terms. Sunshine all year!<br>
+      <span style="font-size:1.7rem;">🌞🏡🌴</span>
+    </p>
+    <a class="cta" href="#contact">Start Your Antalya Journey</a>
+    <div class="confetti">
+      <span class="star" style="top:12px; left:10%;">⭐</span>
+      <span class="star" style="top:22px; left:27%;">🌟</span>
+      <span class="star" style="top:38px; left:52%;">✨</span>
+      <span class="star" style="top:10px; left:72%;">💫</span>
+      <span class="star" style="top:28px; left:85%;">⭐</span>
+      <span class="star" style="top:50px; left:95%;">🌈</span>
+    </div>
+  </div>
+  <nav>
+    <a href="https://turkishclassified.com/category/turkey-property-for-rent">All Rentals</a>
+    <a href="https://turkishclassified.com/category/turkey-property-for-rent/apartment">Apartments</a>
+    <a href="https://turkishclassified.com/category/turkey-property-for-rent/house">Houses</a>
+    <a href="https://turkishclassified.com/category/turkey-property-for-rent/villa">Villas</a>
+    <a href="https://turkishclassified.com/category/turkey-property-for-rent/farm-house">Farm Houses</a>
+    <a href="https://turkishclassified.com/category/turkey-property-for-rent/mansion">Mansions</a>
+    <a href="https://turkishclassified.com/category/turkey-property-for-rent/holiday-home">Holiday Homes</a>
+    <a href="https://turkishclassified.com/category/turkey-property-for-rent/daily-rental">Daily Rentals</a>
+    <a href="https://turkishclassified.com/category/turkey-property-for-rent/room">Rooms</a>
+  </nav>
+  <div class="container">
+    <section class="section">
+      <div class="section-title"><span class="sparkle">🌟</span>Why Antalya Rentals?</div>
+      <ul class="feature-list">
+        <li>🔥 <b>Exclusive Listings:</b> 1200+ new Antalya rentals weekly</li>
+        <li>🏠 <b>Diverse Selection:</b> Apartments, <a href="https://turkishclassified.com/category/turkey-property-for-rent/villa">villas</a>, mansions, rooms</li>
+        <li>🖼️ <b>Verified Photos:</b> See what you’ll get, no surprises</li>
+        <li>💬 <b>Direct Chat:</b> Speak to owners & agents instantly</li>
+        <li>🏆 <b>Flexible Terms:</b> Short & long-term, daily, furnished & unfurnished</li>
+        <li>🌍 <b>Multilingual Support:</b> English, Russian, Arabic and more</li>
+        <li>💯 <b>Safe & Trusted:</b> All listings checked, no scams</li>
+      </ul>
+      <p style="font-size:1.07rem;color:#d72660;max-width:640px;margin:18px auto 0 auto;text-align:center;">
+        From oceanview apartments to luxury villas, student rooms to holiday homes—find your dream Antalya rental now!
+      </p>
+    </section>
+    <section class="section">
+      <div class="section-title"><span class="sparkle">🎉</span>Find Your Perfect Antalya Rental</div>
+      <div class="rent-grid">
+        <div class="rent-card">
+          <h3>Apartments</h3>
+          <p>City, beach, mountain view | Modern & classic</p>
+          <a href="https://turkishclassified.com/category/turkey-property-for-rent/apartment" target="_blank">See Apartments</a>
+        </div>
+        <div class="rent-card">
+          <h3>Houses</h3>
+          <p>Peaceful neighborhoods | Gardens & privacy</p>
+          <a href="https://turkishclassified.com/category/turkey-property-for-rent/house" target="_blank">See Houses</a>
+        </div>
+        <div class="rent-card">
+          <h3>Villas</h3>
+          <p>Luxury, pools, sea & golf course views</p>
+          <a href="https://turkishclassified.com/category/turkey-property-for-rent/villa" target="_blank">See Villas</a>
+        </div>
+        <div class="rent-card">
+          <h3>Mansions</h3>
+          <p>Live grand in Antalya’s most exclusive addresses</p>
+          <a href="https://turkishclassified.com/category/turkey-property-for-rent/mansion" target="_blank">See Mansions</a>
+        </div>
+        <div class="rent-card">
+          <h3>Farm Houses</h3>
+          <p>Nature, space, and rural relaxation</p>
+          <a href="https://turkishclassified.com/category/turkey-property-for-rent/farm-house" target="_blank">See Farm Houses</a>
+        </div>
+        <div class="rent-card">
+          <h3>Holiday Homes</h3>
+          <p>Perfect for vacations and getaways</p>
+          <a href="https://turkishclassified.com/category/turkey-property-for-rent/holiday-home" target="_blank">See Holiday Homes</a>
+        </div>
+        <div class="rent-card">
+          <h3>Daily Rentals</h3>
+          <p>Flexible stays for business or fun</p>
+          <a href="https://turkishclassified.com/category/turkey-property-for-rent/daily-rental" target="_blank">See Daily Rentals</a>
+        </div>
+        <div class="rent-card">
+          <h3>Rooms</h3>
+          <p>Budget options for students & travelers</p>
+          <a href="https://turkishclassified.com/category/turkey-property-for-rent/room" target="_blank">See Rooms</a>
+        </div>
+      </div>
+    </section>
+    <section class="highlight-section">
+      <h2>Why Live or Stay in Antalya?</h2>
+      <ul>
+        <li>🌞 <b>Sunshine Paradise:</b> 300 sunny days a year & turquoise sea</li>
+        <li>🏝️ <b>Best Beaches:</b> Lara, Konyaaltı, Kemer & more</li>
+        <li>🍽️ <b>Foodie Heaven:</b> Turkish, Mediterranean & world cuisine</li>
+        <li>💻 <b>Remote Work:</b> Fast WiFi, friendly coworking spaces</li>
+        <li>🏥 <b>Healthcare:</b> International clinics & hospitals</li>
+        <li>✈️ <b>Easy Access:</b> International airport, direct flights</li>
+        <li>🎉 <b>Events & Nightlife:</b> Festivals, clubs, concerts</li>
+      </ul>
+    </section>
+    <section class="how-works">
+      <h2>How Renting with Turkish Classified Works</h2>
+      <ol>
+        <li><strong>Browse:</strong> Filter by <a href="https://turkishclassified.com/category/turkey-property-for-rent/apartment">apartment</a>, <a href="https://turkishclassified.com/category/turkey-property-for-rent/villa">villa</a>, <a href="https://turkishclassified.com/category/turkey-property-for-rent/room">room</a> & more.</li>
+        <li><strong>Contact:</strong> Reach out via chat, WhatsApp, or call. We connect you fast!</li>
+        <li><strong>Visit:</strong> Schedule a tour (in-person or virtual) at your convenience.</li>
+        <li><strong>Book:</strong> Sign your rental agreement online or on-site, no hidden fees.</li>
+        <li><strong>Move In:</strong> Enjoy your new Antalya lifestyle—relocation & aftercare support included.</li>
+      </ol>
+    </section>
+    <section class="faq">
+      <h2>Antalya Rental FAQ</h2>
+      <div class="faq-item">
+        <strong>How do I find <a href="https://turkishclassified.com/category/turkey-property-for-rent/apartment">apartments for rent in Antalya</a>?</strong><br>
+        Use our advanced search or browse <a href="https://turkishclassified.com/category/turkey-property-for-rent">all Antalya rentals</a> for the latest listings. Filter by price, area, and amenities.
+      </div>
+      <div class="faq-item">
+        <strong>Are <a href="https://turkishclassified.com/category/turkey-property-for-rent/villa">Antalya villa rentals</a> available for short-term?</strong><br>
+        Yes! Many <a href="https://turkishclassified.com/category/turkey-property-for-rent/villa">villas</a> and <a href="https://turkishclassified.com/category/turkey-property-for-rent/holiday-home">holiday homes</a> are perfect for vacations, with flexible daily/weekly options.
+      </div>
+      <div class="faq-item">
+        <strong>Is it possible to rent a room in Antalya for students?</strong><br>
+        Absolutely! Discover <a href="https://turkishclassified.com/category/turkey-property-for-rent/room">rooms for rent</a> in the city center and near universities, ideal for students and young professionals.
+      </div>
+      <div class="faq-item">
+        <strong>What’s the best way to secure a <a href="https://turkishclassified.com/category/turkey-property-for-rent/house">house for rent in Antalya</a>?</strong><br>
+        Contact landlords directly on Turkish Classified and schedule a viewing. We recommend acting fast—top homes rent quickly!
+      </div>
+      <div class="faq-item">
+        <strong>Can foreigners rent <a href="https://turkishclassified.com/category/turkey-property-for-rent/mansion">mansions</a> or <a href="https://turkishclassified.com/category/turkey-property-for-rent/farm-house">farm houses</a>?</strong><br>
+        Yes. All property types are open to locals and foreigners. We assist with contracts in multiple languages.
+      </div>
+      <div class="faq-item">
+        <strong>Is there help for <a href="https://turkishclassified.com/category/turkey-property-for-rent/daily-rental">daily rentals in Antalya</a>?</strong><br>
+        Yes. Our team supports you with check-in, check-out, and all details for a smooth stay—especially for digital nomads and tourists.
+      </div>
+    </section>
+    <div class="contact-box" id="contact">
+      <h2>Contact Our Antalya Rental Experts</h2>
+      <div class="contact-info">
+        <strong>Email:</strong> <a href="mailto:info@turkishclassified.com" style="color:#ffe066;">info@turkishclassified.com</a><br>
+        <strong>WhatsApp / Phone:</strong> <a href="https://wa.me/905525959459" style="color:#ffe066;" target="_blank">+90 552 59 59 4 59 2</a>
+      </div>
+      <div class="contact-links" style="margin-top: 7px;">
+        <a href="mailto:info@turkishclassified.com">📧 Email Us</a>
+        <a href="https://wa.me/905525959459" target="_blank">💬 WhatsApp</a>
+        <a href="tel:+905525959459">📱 Call</a>
+      </div>
+      <div style="margin-top:17px;font-size:1.04rem;">
+        <span style="color:#ffe066;font-size:1.2rem;">🏅</span> Fast support, every day. Your Antalya story starts now!
+      </div>
+    </div>
+  </div>
+  <footer>
+    &copy; 2025 Turkish Classified | Antalya Property Rentals <br>
+    <a href="https://turkishclassified.com" style="color:#ffe066;">Turkishclassified.com</a>
+  </footer>
+</body>
+</html>
